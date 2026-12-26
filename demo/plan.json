@@ -1,0 +1,47 @@
+{
+  "authorized": true,
+  "target": "http://127.0.0.1:5055",
+  "requests_per_second": 20,
+  "identities": {
+    "alice": { "headers": { "Authorization": "Bearer demo-alice" } },
+    "bob": { "headers": { "Authorization": "Bearer demo-bob" } },
+    "admin": { "headers": { "Authorization": "Bearer demo-admin" } },
+    "anonymous": {}
+  },
+  "checks": [
+    {
+      "name": "Read Alice's invoice",
+      "path": "/api/invoices/1001",
+      "owner": "alice",
+      "allow": ["alice", "admin"],
+      "markers": ["alice@example.test"]
+    },
+    {
+      "name": "List all users",
+      "path": "/api/admin/users",
+      "owner": "admin"
+    },
+    {
+      "name": "Download customer export",
+      "path": "/api/exports/7",
+      "owner": "alice",
+      "allow": ["alice", "admin"],
+      "markers": ["alice@example.test"]
+    },
+    {
+      "name": "Read Alice's order",
+      "path": "/api/orders/55",
+      "owner": "alice",
+      "allow": ["alice", "admin"],
+      "markers": ["12 Example Road"]
+    },
+    {
+      "name": "Edit Alice's profile",
+      "method": "PATCH",
+      "path": "/api/profiles/alice",
+      "owner": "alice",
+      "allow": ["alice", "admin"],
+      "body": { "city": "Test City" }
+    }
+  ]
+}
