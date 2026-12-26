@@ -23,10 +23,11 @@ class Check:
     method: str = "GET"
     markers: list = field(default_factory=list)
     body: object = None
+    changes_data: bool = True
 
     @property
     def writes(self):
-        return self.method not in SAFE_METHODS
+        return self.method not in SAFE_METHODS and self.changes_data
 
 
 @dataclass
@@ -51,6 +52,12 @@ def need(condition, message):
         raise ConfigError(message)
 
 
+def safe_path(path):
+    """True when the path cannot send a request to another host."""
+    return (path.startswith("/") and not path.startswith("//") and "\\" not in path and path.isascii()
+            and path.isprintable() and " " not in path)
+
+
 def parse(data):
     need(isinstance(data, dict), "the plan must be a JSON object")
     need(data.get("authorized") is True, 'set "authorized": true only if you have permission to test this target')
@@ -73,14 +80,13 @@ def parse(data):
     for number, item in enumerate(data["checks"], 1):
         need(isinstance(item, dict), f"check {number} must be an object")
         label = f"check {number} ({item.get('name', 'unnamed')})"
-        unknown = set(item) - {"name", "path", "owner", "allow", "method", "markers", "body"}
+        unknown = set(item) - {"name", "path", "owner", "allow", "method", "markers", "body", "changes_data"}
         need(not unknown, f"{label}: unknown fields {', '.join(sorted(unknown))}")
         for key in ("name", "path", "owner"):
             need(isinstance(item.get(key), str) and item[key], f"{label}: {key} is required")
         path = item["path"]
         # Keeps every request on the approved host.
-        need(path.startswith("/") and not path.startswith("//") and "\\" not in path and path.isascii()
-             and path.isprintable() and " " not in path, f"{label}: path must be a plain path that starts with one /")
+        need(safe_path(path), f"{label}: path must be a plain path that starts with one /")
         allow = item.get("allow", [item["owner"]])
         need(isinstance(allow, list), f"{label}: allow must be a list")
         for name in [item["owner"], *allow]:
@@ -90,7 +96,9 @@ def parse(data):
         need(method in METHODS, f"{label}: unsupported method {method}")
         markers = item.get("markers", [])
         need(isinstance(markers, list) and all(isinstance(m, str) and m for m in markers), f"{label}: markers must be a list of text")
-        checks.append(Check(item["name"], path, item["owner"], allow, method, markers, item.get("body")))
+        changes = item.get("changes_data", True)
+        need(isinstance(changes, bool), f"{label}: changes_data must be true or false")
+        checks.append(Check(item["name"], path, item["owner"], allow, method, markers, item.get("body"), changes))
     try:
         rate = float(data.get("requests_per_second", 5))
     except (TypeError, ValueError):

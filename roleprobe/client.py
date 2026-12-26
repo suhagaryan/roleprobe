@@ -34,7 +34,7 @@ class Client:
         time.sleep(max(0, self.next_time - time.monotonic()))
         self.next_time = time.monotonic() + self.delay
         self.sent += 1
-        headers = {"User-Agent": "roleprobe/1.0", "Accept": "application/json, */*", **headers}
+        headers = {"User-Agent": "roleprobe/1.1", "Accept": "application/json, */*", **headers}
         data = None
         if body is not None:
             data = json.dumps(body).encode()

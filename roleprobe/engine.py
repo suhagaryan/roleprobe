@@ -42,12 +42,14 @@ def classify(check, response, baseline=None):
         return DENIED, f"server redirected with {status}"
     if not 200 <= status < 300:
         return UNCLEAR, f"unexpected status {status}"
-    if check.writes:
+    if check.writes and not check.markers:
         return GRANTED, f"write accepted with {status}"
     if check.markers:
         text = response.body.decode(errors="replace")
         if any(marker in text for marker in check.markers):
             return GRANTED, "response contains private marker text"
+        if check.writes:  # The change may still have happened, so do not call it safe.
+            return UNCLEAR, f"status {status}, but the marker is missing. Check whether the data changed"
         return DENIED, f"status {status}, but the private marker is missing"
     if baseline is None:
         return GRANTED, f"status {status}"

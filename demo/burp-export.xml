@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!DOCTYPE items [
+<!ELEMENT items (item*)>
+<!ATTLIST items burpVersion CDATA "">
+]>
+<items burpVersion="demo">
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/api/invoices/1001]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/api/invoices/1001]]></path>
+    <request base64="true"><![CDATA[R0VUIC9hcGkvaW52b2ljZXMvMTAwMSBIVFRQLzEuMQ0KSG9zdDogMTI3LjAuMC4xOjUwNTUNCkF1dGhvcml6YXRpb246IEJlYXJlciBkZW1vLWFsaWNlDQoNCg==]]></request>
+  </item>
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/api/invoices/1001]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/api/invoices/1001]]></path>
+    <request base64="true"><![CDATA[R0VUIC9hcGkvaW52b2ljZXMvMTAwMSBIVFRQLzEuMQ0KSG9zdDogMTI3LjAuMC4xOjUwNTUNCkF1dGhvcml6YXRpb246IEJlYXJlciBkZW1vLWFsaWNlDQoNCg==]]></request>
+  </item>
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/api/exports/7]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/api/exports/7]]></path>
+    <request base64="true"><![CDATA[R0VUIC9hcGkvZXhwb3J0cy83IEhUVFAvMS4xDQpIb3N0OiAxMjcuMC4wLjE6NTA1NQ0KQXV0aG9yaXphdGlvbjogQmVhcmVyIGRlbW8tYWxpY2UNCg0K]]></request>
+  </item>
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/api/orders/55]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/api/orders/55]]></path>
+    <request base64="true"><![CDATA[R0VUIC9hcGkvb3JkZXJzLzU1IEhUVFAvMS4xDQpIb3N0OiAxMjcuMC4wLjE6NTA1NQ0KQXV0aG9yaXphdGlvbjogQmVhcmVyIGRlbW8tYWxpY2UNCg0K]]></request>
+  </item>
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/static/app.js]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/static/app.js]]></path>
+    <request base64="true"><![CDATA[R0VUIC9zdGF0aWMvYXBwLmpzIEhUVFAvMS4xDQpIb3N0OiAxMjcuMC4wLjE6NTA1NQ0KQXV0aG9yaXphdGlvbjogQmVhcmVyIGRlbW8tYWxpY2UNCg0K]]></request>
+  </item>
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/api/login]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[POST]]></method>
+    <path><![CDATA[/api/login]]></path>
+    <request base64="true"><![CDATA[UE9TVCAvYXBpL2xvZ2luIEhUVFAvMS4xDQpIb3N0OiAxMjcuMC4wLjE6NTA1NQ0KQXV0aG9yaXphdGlvbjogQmVhcmVyIGRlbW8tYWxpY2UNCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbg0KQ29udGVudC1MZW5ndGg6IDQyDQoNCnsidXNlciI6ICJhbGljZSIsICJwYXNzd29yZCI6ICJkZW1vLW9ubHkifQ==]]></request>
+  </item>
+  <item>
+    <url><![CDATA[http://127.0.0.1:5055/api/profiles/alice]]></url>
+    <host ip="127.0.0.1">127.0.0.1</host>
+    <port>5055</port>
+    <protocol>http</protocol>
+    <method><![CDATA[PATCH]]></method>
+    <path><![CDATA[/api/profiles/alice]]></path>
+    <request base64="true"><![CDATA[UEFUQ0ggL2FwaS9wcm9maWxlcy9hbGljZSBIVFRQLzEuMQ0KSG9zdDogMTI3LjAuMC4xOjUwNTUNCkF1dGhvcml6YXRpb246IEJlYXJlciBkZW1vLWFsaWNlDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCkNvbnRlbnQtTGVuZ3RoOiAyMQ0KDQp7ImNpdHkiOiAiVGVzdCBDaXR5In0=]]></request>
+  </item>
+</items>
